@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FindIt - Browse Items</title>
+    <link rel="stylesheet" href="p1.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="index.htm" aria-label="FindIt home">
+            <span class="logo-mark" aria-hidden="true">F</span>
+            <span>FindIt</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <a class="nav-link" href="index.htm">Home</a>
+            <a class="nav-link active" href="search.htm" aria-current="page">Browse Items</a>
+            <a class="nav-link" href="reportl.htm">Report Lost Item</a>
+            <a class="nav-link" href="reportf.htm">Report Found Item</a>
+        </nav>
+    </header>
+
+    <section>
+        <h1>Browse Items</h1>
+        <p>Students can explore lost and found belongings around campus.</p>
+    </section>
+    <section class="browse-search search-section">
+        <h2>Search for an Item</h2>
+        <form class="browse-search-form">
+            <label class="browse-search-label" for="item-search">Search for an item</label>
+            <input class="browse-search-input" type="search" id="item-search" name="item-search" placeholder="Search for lost or found items...">
+            <button class="browse-search-button" type="submit">
+                <svg class="browse-search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m16 16 5 5"></path>
+                </svg>
+                <span>Search</span>
+            </button>
+        </form>
+    </section>
+    <section class="item-sort" aria-label="Sort items">
+        <label for="item-sort-select">Sort items</label>
+        <div class="item-sort-select-wrap">
+            <select id="item-sort-select" name="sort">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+            </select>
+        </div>
+    </section>
+    <section class="item-filters" id="all-items" aria-label="Filter items">
+        <a class="item-filter active" href="#all-items">All Items</a>
+        <a class="item-filter" href="#lost-item-image">Lost Items</a>
+        <a class="item-filter" href="#found-item-image">Found Items</a>
+    </section>
+    <section class="item-categories" aria-labelledby="item-categories-title">
+        <h2 id="item-categories-title">Item Categories</h2>
+        <div class="category-grid">
+            <a class="category-card" href="#electronics-item">
+                <span class="category-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="5" y="2" width="14" height="20" rx="3"></rect>
+                        <rect x="7.5" y="5" width="9" height="11" rx="1.5"></rect>
+                        <circle cx="12" cy="19" r="1"></circle>
+                        <circle cx="10" cy="7" r="0.8"></circle>
+                        <path d="M12 7h3M9.5 10h5"></path>
+                    </svg>
+                </span>
+                <span class="category-card-title">Electronics</span>
+            </a>
+            <a class="category-card" href="#documents-item">
+                <span class="category-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M5 3h10l4 4v14H5z"></path>
+                        <path d="M15 3v5h4M8 12h8M8 16h6"></path>
+                    </svg>
+                </span>
+                <span class="category-card-title">Documents and IDs</span>
+            </a>
+            <a class="category-card" href="#clothing-item">
+                <span class="category-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M8 3 4 5 2 9l4 2 2-3v12h8V8l2 3 4-2-2-4-4-2a4 4 0 0 1-8 0Z"></path>
+                        <path d="M9 3a3 3 0 0 0 6 0"></path>
+                    </svg>
+                </span>
+                <span class="category-card-title">Clothing</span>
+            </a>
+            <a class="category-card" href="#accessories-item">
+                <span class="category-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="7" cy="15" r="4"></circle>
+                        <circle cx="7" cy="15" r="1.5"></circle>
+                        <path d="M11 15h3a3 3 0 0 0 3-3V8"></path>
+                        <circle cx="18" cy="6" r="2.5"></circle>
+                        <path d="M16.5 7.5 11 13"></path>
+                    </svg>
+                </span>
+                <span class="category-card-title">Accessories</span>
+            </a>
+            <a class="category-card" href="#other-item">
+                <span class="category-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3.5 7h17v13h-17zM8 7V4.5h8V7"></path>
+                        <path d="M12 10v7M9 13.5h6"></path>
+                        <path d="M7 10h2M15 10h2"></path>
+                    </svg>
+                </span>
+                <span class="category-card-title">Other</span>
+            </a>
+        </div>
+    </section>
+    <section class="home-section recent-items" data-item-type="lost" aria-labelledby="recent-lost-title">
+        <div class="section-heading section-heading--split">
+            <div>
+                <p class="section-eyebrow">Recently Lost Items</p>
+                <h2 id="recent-lost-title">Recently reported lost items</h2>
+            </div>
+        </div>
+        <div class="item-grid">
+            <article class="item-card category-other" id="other-item">
+                <div class="item-card-image lost-item-image" id="lost-item-image">
+                    <img src="Gemini_Generated_Image_c285cff05a69ebd2.jpeg" alt="A lost water bottle">
+                    <span class="status-badge status-badge--lost">Lost</span>
+                </div>
+                <div class="item-card-content">
+                    <p class="item-category">Drinks</p>
+                    <h3>Water bottle</h3>
+                    <p>Blue reusable bottle with a green cap.</p>
+                    <div class="item-details">
+                        <span><strong>Location:</strong> Library</span>
+                        <span><strong>Date reported:</strong> Dec 20, 2026</span>
+                    </div>
+                    <a class="item-details-button" href="water-bottle-details.htm">View Details</a>
+                </div>
+            </article>
+            <article class="item-card category-documents" id="documents-item">
+                <div class="item-card-image lost-item-image">
+                    <img src="Gemini_Generated_Image_e18cb2f96abb99e1.jpeg" alt="A lost women's ID card">
+                    <span class="status-badge status-badge--lost">Lost</span>
+                </div>
+                <div class="item-card-content">
+                    <p class="item-category">Student ID</p>
+                    <h3>Women's ID card</h3>
+                    <p>Campus ID card with a blue holder.</p>
+                    <div class="item-details">
+                        <span><strong>Location:</strong> Science Hall</span>
+                        <span><strong>Date reported:</strong> Dec 19, 2026</span>
+                    </div>
+                    <a class="item-details-button" href="womens-id-details.htm">View Details</a>
+                </div>
+            </article>
+            <article class="item-card category-clothing" id="clothing-item">
+                <div class="item-card-image lost-item-image">
+                    <img src="Gemini_Generated_Image_2789b2a776f94493.jpeg" alt="A lost cloth">
+                    <span class="status-badge status-badge--lost">Lost</span>
+                </div>
+                <div class="item-card-content">
+                    <p class="item-category">Clothing</p>
+                    <h3>Cloth</h3>
+                    <p>Light blue shirt found near a campus bench.</p>
+                    <div class="item-details">
+                        <span><strong>Location:</strong> Student Center</span>
+                        <span><strong>Date reported:</strong> Dec 18, 2026</span>
+                    </div>
+                    <a class="item-details-button" href="cloth-details.htm">View Details</a>
+                </div>
+            </article>
+            <article class="item-card category-other">
+                <div class="item-card-image lost-item-image">
+                    <img src="Gemini_Generated_Image_214640b65284f293.jpeg" alt="A lost notebook">
+                    <span class="status-badge status-badge--lost">Lost</span>
+                </div>
+                <div class="item-card-content">
+                    <p class="item-category">Books & Notebooks</p>
+                    <h3>Notebook</h3>
+                    <p>Dark spiral notebook with handwritten notes.</p>
+                    <div class="item-details">
+                        <span><strong>Location:</strong> Classroom 204</span>
+                        <span><strong>Date reported:</strong> Dec 17, 2026</span>
+                    </div>
+                    <a class="item-details-button" href="notebook-details.htm">View Details</a>
+                </div>
+            </article>
+            <article class="item-card category-electronics" id="electronics-item">
+                <div class="item-card-image lost-item-image">
+                    <img src="Gemini_Generated_Image_5ae51a0fb6ee5e38.jpeg" alt="A pair of lost earbuds">
+                    <span class="status-badge status-badge--lost">Lost</span>
+                </div>
+                <div class="item-card-content">
+                    <p class="item-category">Electronics</p>
+                    <h3>Earbuds</h3>
+                    <p>Black wireless earbuds in a charging case.</p>
+                    <div class="item-details">
+                        <span><strong>Location:</strong> Campus Cafeteria</span>
+                        <span><strong>Date reported:</strong> Dec 16, 2026</span>
+                    </div>
+                    <a class="item-details-button" href="earbuds-details.htm">View Details</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="home-section recent-items recent-items--found" data-item-type="found" aria-labelledby="recent-found-title">
+        <div class="section-heading section-heading--split">
+            <div>
+                <p class="section-eyebrow">Recently Found Items</p>
+                <h2 id="recent-found-title">Recently reported found items</h2>
+            </div>
+        </div>
+        <div class="item-grid">
+            <article class="item-card category-accessories" id="accessories-item">
+                <div class="item-card-image found-item-image" id="found-item-image">
+                    <img src="Found Keys on a Sunlit Table.png" alt="A set of found keys">
+                    <span class="status-badge status-badge--found">Found</span>
+                </div>
+                <div class="item-card-content">
+                    <p class="item-category">Keys</p>
+                    <h3>Set of found keys</h3>
+                    <p>Set of keys with a green tag.</p>
+                    <div class="item-details">
+                        <span><strong>Location:</strong> Campus Shower</span>
+                        <span><strong>Date reported:</strong> Dec 20, 2026</span>
+                    </div>
+                    <a class="item-details-button" href="keys-details.htm">View Details</a>
+                </div>
+            </article>
+            <article class="item-card category-other">
+                <div class="item-card-image found-item-image">
+                    <img src="Gemini_Generated_Image_6af464eab2eccb64.jpeg" alt="A found backpack on a bench">
+                    <span class="status-badge status-badge--found">Found</span>
+                </div>
+                <div class="item-card-content">
+                    <p class="item-category">Bags</p>
+                    <h3>Black backpack</h3>
+                    <p>Black backpack with front zip pockets.</p>
+                    <div class="item-details">
+                        <span><strong>Location:</strong> Campus Garden</span>
+                        <span><strong>Date reported:</strong> Dec 20, 2026</span>
+                    </div>
+                    <a class="item-details-button" href="backpack-details.htm">View Details</a>
+                </div>
+            </article>
+            <article class="item-card category-electronics">
+                <div class="item-card-image found-item-image">
+                    <img src="Gemini_Generated_Image_f9af32a502a18e8d.jpeg" alt="A found charger and cable">
+                    <span class="status-badge status-badge--found">Found</span>
+                </div>
+                <div class="item-card-content">
+                    <p class="item-category">Electronics</p>
+                    <h3>Phone charger</h3>
+                    <p>White charger and cable with a USB plug.</p>
+                    <div class="item-details">
+                        <span><strong>Location:</strong> Library</span>
+                        <span><strong>Date reported:</strong> Dec 19, 2026</span>
+                    </div>
+                    <a class="item-details-button" href="charger-details.htm">View Details</a>
+                </div>
+            </article>
+            <article class="item-card category-documents">
+                <div class="item-card-image found-item-image">
+                    <img src="Gemini_Generated_Image_d6d7c76149aa0778.jpeg" alt="A found student ID card">
+                    <span class="status-badge status-badge--found">Found</span>
+                </div>
+                <div class="item-card-content">
+                    <p class="item-category">Student ID</p>
+                    <h3>Student ID card</h3>
+                    <p>Blue university ID card in a clear sleeve.</p>
+                    <div class="item-details">
+                        <span><strong>Location:</strong> Campus Road</span>
+                        <span><strong>Date reported:</strong> Dec 18, 2026</span>
+                    </div>
+                    <a class="item-details-button" href="student-id-details.htm">View Details</a>
+                </div>
+            </article>
+        </div>
+    </section>
+    <footer class="site-footer report-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="index.htm" aria-label="FindIt home">
+                    <span class="logo-mark" aria-hidden="true">F</span>
+                    <span>FindIt</span>
+                </a>
+                <p>FindIt is a campus Lost and Found website that helps people reconnect with their missing belongings.</p>
+            </div>
+
+            <div>
+                <h2>Quick Links</h2>
+                <a href="index.htm">Home</a>
+                <a href="search.htm" aria-current="page">Browse Items</a>
+                <a href="reportl.htm">Report Item</a>
+            </div>
+
+            <div>
+                <h2>Contact</h2>
+                <a href="mailto:hello@findit.example">hello@findit.example</a>
+                <a href="tel:+0000000000">+0 000 000 0000</a>
+            </div>
+        </div>
+        <p class="footer-bottom">© 2026 FindIt. All rights reserved.</p>
+    </footer>
+</body>
+</html>

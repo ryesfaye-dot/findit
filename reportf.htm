@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Report a found item on FindIt and help reconnect it with its owner.">
+        <meta name="author" content="FindIt Development Team">
+        <meta name="theme-color" content="#ffffff">
+
+        <title>FindIt - Report Found Item</title>
+
+        <link rel="icon" href="FindIt Lost and Found Logo.png">
+        <link rel="stylesheet" href="p1.css">
+    </head>
+    <body>
+        <header class="site-header">
+            <a class="logo" href="index.htm" aria-label="FindIt home">
+                <span class="logo-mark" aria-hidden="true">F</span>
+                <span>FindIt</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a class="nav-link" href="index.htm">Home</a>
+                <a class="nav-link" href="reportl.htm">Report Lost Item</a>
+                <a class="nav-link" href="reportf.htm">Report Found Item</a>
+                <a class="nav-link" href="search.htm">Browse Item</a>
+            </nav>
+        </header>
+
+        <main class="report-page report-found-page">
+            <section class="report-card report-found-card" aria-labelledby="report-title">
+                <p class="section-eyebrow">Found Item</p>
+                <h1 id="report-title">Report a Found Item</h1>
+                <p class="report-intro">Found something on campus? Help its owner recover it by reporting the item here.</p>
+
+                <form class="report-form" action="#" method="post">
+                    <fieldset class="form-section item-information">
+                        <legend>Item Information</legend>
+
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="item-name">Item Name</label>
+                                <input id="item-name" name="itemName" type="text" placeholder="e.g. Black backpack" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="item-category">Category</label>
+                                <select id="item-category" name="category" required>
+                                    <option value="">Choose a category</option>
+                                    <option value="student-id">Student ID</option>
+                                    <option value="books">Books &amp; Notebooks</option>
+                                    <option value="bags">Bags</option>
+                                    <option value="keys">Keys</option>
+                                    <option value="electronics">Electronics</option>
+                                    <option value="meal-card">Meal Card</option>
+                                    <option value="others">Others</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="item-color">Color</label>
+                                <input id="item-color" name="color" type="text" placeholder="e.g. Black">
+                            </div>
+
+                            <div class="form-field">
+                                <label for="item-brand">Brand</label>
+                                <input id="item-brand" name="brand" type="text" placeholder="e.g. Samsung">
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="item-description">Description</label>
+                            <textarea id="item-description" name="description" rows="5"
+                                placeholder="Describe the item and any useful details" required></textarea>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="identifying-features">Identifying Features</label>
+                            <textarea id="identifying-features" name="identifyingFeatures" rows="4"
+                                placeholder="e.g. A sticker, scratch, engraving, or unique marking"></textarea>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="estimated-condition">Estimated Condition</label>
+                            <select id="estimated-condition" name="estimatedCondition">
+                                <option value="">Choose a condition</option>
+                                <option value="new">New</option>
+                                <option value="like-new">Like New</option>
+                                <option value="good">Good</option>
+                                <option value="fair">Fair</option>
+                                <option value="damaged">Damaged</option>
+                            </select>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="form-section found-details">
+                        <legend>Found Details</legend>
+
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="found-location">Where the Item Was Found</label>
+                                <input id="found-location" name="foundLocation" type="text"
+                                    placeholder="e.g. Library" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="specific-location">Specific Location</label>
+                                <input id="specific-location" name="specificLocation" type="text"
+                                    placeholder="e.g. Near the entrance" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="date-found">Date Found</label>
+                                <input id="date-found" name="dateFound" type="date" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="approximate-time">Approximate Time</label>
+                                <input id="approximate-time" name="approximateTime" type="time" required>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <fieldset class="form-section image-upload-section">
+                        <legend>Upload Item Image</legend>
+
+                        <div class="form-field image-upload-field">
+                            <label for="found-item-image">Choose Item Image</label>
+                            <input id="found-item-image" name="foundItemImage" type="file"
+                                accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+                            <label class="image-upload-button" for="found-item-image">Choose Image</label>
+                            <p class="image-upload-help">JPG, PNG, or WEBP. Maximum file size: 5 MB.</p>
+
+                            <div class="image-preview-container">
+                                <div class="image-preview-placeholder" aria-label="Image preview area">
+                                    <span aria-hidden="true">+</span>
+                                    <p>Image preview area</p>
+                                </div>
+                                <button class="remove-image-button" type="reset">Remove Image</button>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <fieldset class="form-section student-information">
+                        <legend>Student Information</legend>
+
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="student-full-name">Student Full Name</label>
+                                <input id="student-full-name" name="fullName" type="text"
+                                    autocomplete="name" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="student-id">Student ID</label>
+                                <input id="student-id" name="studentId" type="text"
+                                    autocomplete="off" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="student-email">Email Address</label>
+                                <input id="student-email" name="email" type="email"
+                                    autocomplete="email" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="student-phone">Phone Number <span>(optional)</span></label>
+                                <input id="student-phone" name="phone" type="tel"
+                                    autocomplete="tel">
+                            </div>
+                        </div>
+                    </fieldset>
+                    <fieldset class="form-section review-report">
+                        <legend>Review Your Report</legend>
+                        <p class="review-instruction">Please check all your information before submitting your report.</p>
+
+                        <label class="confirmation-field" for="confirm-report">
+                            <input id="confirm-report" name="confirmReport" type="checkbox" required>
+                            <span>I confirm that the information I provided is accurate.</span>
+                        </label>
+
+                        <div class="form-actions">
+                            <button class="report-submit" type="submit">Submit Report</button>
+                            <button class="clear-form-button" type="reset">Clear Form</button>
+                        </div>
+                    </fieldset>
+                </form>
+            </section>
+        </main>
+
+        <footer class="site-footer report-footer">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a class="logo" href="index.htm" aria-label="FindIt home">
+                        <span class="logo-mark" aria-hidden="true">F</span>
+                        <span>FindIt</span>
+                    </a>
+                    <p>FindIt is a campus Lost and Found website that helps people reconnect with their missing belongings.</p>
+                </div>
+
+                <div>
+                    <h2>Quick Links</h2>
+                    <a href="index.htm">Home</a>
+                    <a href="index.htm">Search Items</a>
+                    <a href="reportf.htm" aria-current="page">Report Found Item</a>
+                </div>
+
+                <div>
+                    <h2>Contact</h2>
+                    <a href="mailto:hello@findit.example">hello@findit.example</a>
+                    <a href="tel:+0000000000">+0 000 000 0000</a>
+                </div>
+            </div>
+            <p class="footer-bottom">© 2026 FindIt. All rights reserved.</p>
+        </footer>
+    </body>
+</html>

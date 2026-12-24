@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Report a lost item on FindIt and help reconnect it with its owner.">
+    <meta name="author" content="FindIt Development Team">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>FindIt - Report Lost Item</title>
+
+    <link rel="icon" href="FindIt Lost and Found Logo.png">
+    <link rel="stylesheet" href="p1.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="index.htm" aria-label="FindIt home">
+            <span class="logo-mark" aria-hidden="true">F</span>
+            <span>FindIt</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <a class="nav-link" href="index.htm">Home</a>
+            <a class="nav-link" href="reportl.htm">Report Lost Item</a>
+            <a class="nav-link" href="reportf.htm">Report Found Item</a>
+            <a class="nav-link" href="search.htm">Browse Item</a>
+        </nav>
+    </header>
+
+    <main class="report-page">
+        <section class="report-card" aria-labelledby="report-title">
+            <p class="section-eyebrow">Lost Item</p>
+            <h1 id="report-title">Report a Lost Item</h1>
+            <p class="report-intro">Tell us what you lost so others can help you find it.</p>
+
+            <form class="report-form" action="#" method="post">
+                <div class="form-field">
+                    <label for="item-name">Item name</label>
+                    <input id="item-name" name="itemName" type="text" placeholder="e.g. Silver key ring" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="item-description">Description</label>
+                    <textarea id="item-description" name="description" rows="5" placeholder="Describe the item and any identifying details" required></textarea>
+                </div>
+
+                <div class="form-field">
+                    <label for="item-category">Item category</label>
+                    <select id="item-category" name="category" required>
+                        <option value="">Choose a category</option>
+                        <option value="student-id">Student ID</option>
+                        <option value="books">Books &amp; Notebooks</option>
+                        <option value="bags">Bags</option>
+                        <option value="keys">Keys</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="meal-card">Meal Card</option>
+                        <option value="others">Others</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="item-color">Color</label>
+                        <input id="item-color" name="color" type="text" placeholder="e.g. Black">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="item-brand">Brand</label>
+                        <input id="item-brand" name="brand" type="text" placeholder="e.g. Samsung">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="last-seen-location">Last seen location</label>
+                        <input id="last-seen-location" name="lastSeenLocation" type="text" placeholder="e.g. Library" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="specific-location">Specific location</label>
+                        <input id="specific-location" name="specificLocation" type="text" placeholder="e.g. Near the entrance" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="date-lost">Date lost</label>
+                        <input id="date-lost" name="dateLost" type="date" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="approximate-time">Approximate time</label>
+                        <input id="approximate-time" name="approximateTime" type="time" required>
+                    </div>
+                </div>
+
+                <div class="form-field image-upload-field">
+                    <label for="lost-item-image">Lost item image <span>(optional)</span></label>
+                    <input id="lost-item-image" name="lostItemImage" type="file"
+                        accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+                    <label class="image-upload-button" for="lost-item-image">Choose image</label>
+                    <p class="image-upload-help">JPG, PNG, or WEBP. Maximum file size: 2 MB.</p>
+                    <p id="image-upload-error" class="image-upload-error" role="alert" aria-live="polite"></p>
+
+                    <div id="image-preview-container" class="image-preview-container" hidden>
+                        <img id="image-preview" class="image-preview" alt="Preview of the lost item">
+                        <button id="remove-image" class="remove-image-button" type="button">Remove image</button>
+                    </div>
+                </div>
+
+                <fieldset class="form-section student-information">
+                    <legend>Student Information</legend>
+
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="student-full-name">Full Name</label>
+                            <input id="student-full-name" name="fullName" type="text" autocomplete="name" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="student-id">Student ID</label>
+                            <input id="student-id" name="studentId" type="text" autocomplete="off" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="student-email">Email Address</label>
+                            <input id="student-email" name="email" type="email" autocomplete="email" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="student-phone">Phone Number <span>(optional)</span></label>
+                            <input id="student-phone" name="phone" type="tel" autocomplete="tel">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="form-section review-report">
+                    <legend>Review Your Report</legend>
+                    <p class="review-instruction">Please check your information before submitting your report.</p>
+
+                    <label class="confirmation-field" for="confirm-report">
+                        <input id="confirm-report" name="confirmReport" type="checkbox" required>
+                        <span>I confirm that the information I provided is accurate.</span>
+                    </label>
+
+                    <div class="form-actions">
+                        <button class="report-submit" type="submit">Submit Report</button>
+                        <button class="clear-form-button" type="reset">Clear Form</button>
+                    </div>
+                </fieldset>
+
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer report-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="index.htm" aria-label="FindIt home">
+                    <span class="logo-mark" aria-hidden="true">F</span>
+                    <span>FindIt</span>
+                </a>
+                <p>FindIt is a campus Lost and Found website that helps people reconnect with their missing belongings.</p>
+            </div>
+
+            <div>
+                <h2>Quick Links</h2>
+                <a href="index.htm">Home</a>
+                <a href="items.htm">Search Items</a>
+                <a href="reportl.htm" aria-current="page">Report Lost Item</a>
+            </div>
+
+            <div>
+                <h2>Contact</h2>
+                <a href="mailto:hello@findit.example">hello@findit.example</a>
+                <a href="tel:+0000000000">+0 000 000 0000</a>
+            </div>
+        </div>
+        <p class="footer-bottom">© 2026 FindIt. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const imageInput = document.querySelector('#lost-item-image');
+        const imagePreview = document.querySelector('#image-preview');
+        const previewContainer = document.querySelector('#image-preview-container');
+        const removeImageButton = document.querySelector('#remove-image');
+        const imageError = document.querySelector('#image-upload-error');
+        const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+        const maxFileSize = 5 * 1024 * 1024;
+        let previewUrl = '';
+
+        function clearImage() {
+            if (previewUrl) {
+                URL.revokeObjectURL(previewUrl);
+                previewUrl = '';
+            }
+
+            imageInput.value = '';
+            imagePreview.removeAttribute('src');
+            previewContainer.hidden = true;
+            imageError.textContent = '';
+        }
+
+        imageInput.addEventListener('change', () => {
+            const file = imageInput.files[0];
+
+            if (!file) {
+                clearImage();
+                return;
+            }
+
+            if (!allowedTypes.includes(file.type)) {
+                clearImage();
+                imageError.textContent = 'Please choose a JPG, PNG, or WEBP image.';
+                return;
+            }
+
+            if (file.size > maxFileSize) {
+                clearImage();
+                imageError.textContent = 'The image must be 5 MB or smaller.';
+                return;
+            }
+
+            if (previewUrl) {
+                URL.revokeObjectURL(previewUrl);
+            }
+
+            previewUrl = URL.createObjectURL(file);
+            imagePreview.src = previewUrl;
+            previewContainer.hidden = false;
+            imageError.textContent = '';
+        });
+
+        removeImageButton.addEventListener('click', clearImage);
+    </script>
+</body>
+</html>

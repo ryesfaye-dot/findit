@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="FindIt helps people report and find lost belongings in their community.">
+
+    <meta name="author" content="FindIt Development Team">
+
+    <meta name="theme-color" content="#ffffff">
+
+    <title>FindIt - Lost and Found Platform</title>
+
+    <link rel="icon" href="FindIt Lost and Found Logo.png">
+
+    <link rel="stylesheet" href="p1.css">
+</head>
+
+<body>
+    
+    <header class="site-header">
+        <a class="logo" href="index.htm" aria-label="FindIt home">
+            <span class="logo-mark" aria-hidden="true">F</span>
+            <span>FindIt</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <a class="nav-link active" href="index.htm" aria-current="page">Home</a>
+            <a class="nav-link" href="items.htm">Browse items</a>
+            <a class="nav-link" href="reportl.htm">Report Lost Item</a>
+            <a class="nav-link" href="reportf.htm">Report Found Item</a>
+        </nav>
+    </header>
+    <main>
+    <section class="hero">
+        <div class="hero-copy">
+            <div class="he">
+                <h2>lost something on campus?</h2>
+                <h2>let's help you find it</h2>
+                <p>lost something on campus? Let's help you find it!
+            FindIt connects people who have lost belongings
+            with those who have found them.</p>
+            </div>
+            <div class="he-b">
+                <a href="reportl.htm">report lost item</a>
+                <a href="reportf.htm">report found item</a>
+                <a href="index.htm">Home</a>
+                <a href="search.htm">Browse Item</a>
+            </div>
+        </div>
+        <div class="lost">
+            <img src="FindIt Campus Lost and Found.png" alt="lost and found items">
+        </div>
+    </section>
+<section class="search">
+    <h2>Find what you've lost</h2>
+    <p>search for your missing belongings.
+         and discover items reported by other students</p>
+         <form class="search-form">
+            <input type="search" placeholder="search for an item...">
+            <select class="category-select" name="category" hidden aria-label="Category">
+                <option value="">all categories</option>
+                <option>student ID</option>
+                <option>Book & Notebooks</option>
+                <option>Bags</option>
+                <option>Keys</option>
+                <option>Electronics</option>
+                <option>meal card</option>
+                <option>others</option>
+
+            </select>
+            <button type="submit">search</button>
+            <div class="category-chips" role="group" aria-label="Search categories">
+                <button class="category-chip category-chip--all" type="button" data-category="" aria-pressed="true">
+                    <span aria-hidden="true">✦</span> All
+                </button>
+                <button class="category-chip category-chip--id" type="button" data-category="student ID" aria-pressed="false">
+                    <span aria-hidden="true">🪪</span> Student ID
+                </button>
+                <button class="category-chip category-chip--books" type="button" data-category="Book & Notebooks" aria-pressed="false">
+                    <span aria-hidden="true">📚</span> Books
+                </button>
+                <button class="category-chip category-chip--bags" type="button" data-category="Bags" aria-pressed="false">
+                    <span aria-hidden="true">🎒</span> Bags
+                </button>
+                <button class="category-chip category-chip--keys" type="button" data-category="Keys" aria-pressed="false">
+                    <span aria-hidden="true">🔑</span> Keys
+                </button>
+                <button class="category-chip category-chip--electronics" type="button" data-category="Electronics" aria-pressed="false">
+                    <span aria-hidden="true">📱</span> Electronics
+                </button>
+                <button class="category-chip category-chip--meal" type="button" data-category="meal card" aria-pressed="false">
+                    <span aria-hidden="true">🍽️</span> Meal Card
+                </button>
+                <button class="category-chip category-chip--others" type="button" data-category="others" aria-pressed="false">
+                    <span aria-hidden="true">📦</span> Others
+                </button>
+            </div>
+         </form>
+</section>
+<section class="home-section quick-actions" aria-labelledby="quick-actions-title">
+    <div class="section-heading">
+        <p class="section-eyebrow">Quick Actions</p>
+        <h2 id="quick-actions-title">What would you like to do?</h2>
+        <p>Choose an option to start reporting an item in just a few steps.</p>
+    </div>
+    <div class="quick-actions-grid">
+        <article class="quick-action-card quick-action-card--lost">
+            <span class="quick-action-icon quick-action-icon--lost" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                    <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                    <path d="m15.5 15.5 5 5"></path>
+                </svg>
+            </span>
+            <span class="quick-action-copy">
+                <strong>Report Lost Item</strong>
+                <small>Tell us what you lost and where you last saw it.</small>
+            </span>
+            <a class="report-now-button" href="reportl.htm">Report Now <span aria-hidden="true">→</span></a>
+        </article>
+        <a class="quick-action-card quick-action-card--found" href="reportf.htm">
+            <span class="quick-action-icon" aria-hidden="true">+</span>
+            <span>
+                <strong>Report Found Item</strong>
+                <small>Help an owner reconnect with their belongings.</small>
+            </span>
+            <span class="quick-action-arrow" aria-hidden="true">→</span>
+        </a>
+    </div>
+</section>
+<section class="home-section recent-items" aria-labelledby="recent-lost-title">
+    <div class="section-heading section-heading--split">
+        <div>
+            <p class="section-eyebrow">Recently Lost Items</p>
+            <h2 id="recent-lost-title">Recently reported lost items</h2>
+        </div>
+        <a class="view-all-link" href="items.htm">View all items <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="item-grid">
+        <article class="item-card">
+            <div class="item-card-image item-card-image--keys">
+                <svg viewBox="0 0 160 120" role="img" aria-label="A set of keys">
+                    <circle cx="57" cy="48" r="24" fill="#FFF0B8" stroke="#1B4332" stroke-width="5"/>
+                    <circle cx="57" cy="48" r="8" fill="#F7FBF8"/>
+                    <path d="M75 62l44 44M97 84l14-14M110 97l14-14" fill="none" stroke="#1B4332" stroke-width="9" stroke-linecap="round"/>
+                </svg>
+                <span class="status-badge status-badge--lost">Lost</span>
+            </div>
+            <div class="item-card-content">
+                <p class="item-category">Keys</p>
+                <h3>Silver key ring</h3>
+                <p>Last seen near the library entrance.</p>
+                <span class="item-meta">Today · Library</span>
+            </div>
+        </article>
+        <article class="item-card">
+            <div class="item-card-image item-card-image--id">
+                <svg viewBox="0 0 160 120" role="img" aria-label="A student identification card">
+                    <rect x="24" y="28" width="112" height="72" rx="10" fill="#DCEAF8" stroke="#1B4332" stroke-width="5"/>
+                    <circle cx="55" cy="58" r="15" fill="#2E7D32"/>
+                    <path d="M40 86c3-13 27-13 30 0" fill="#2E7D32"/>
+                    <path d="M82 48h35M82 64h28M82 80h20" stroke="#355E3B" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+                <span class="status-badge status-badge--lost">Lost</span>
+            </div>
+            <div class="item-card-content">
+                <p class="item-category">Student ID</p>
+                <h3>Campus ID card</h3>
+                <p>Missing after the afternoon lecture.</p>
+                <span class="item-meta">Yesterday · Science Hall</span>
+            </div>
+        </article>
+        <article class="item-card">
+            <div class="item-card-image item-card-image--bags">
+                <svg viewBox="0 0 160 120" role="img" aria-label="A backpack">
+                    <path d="M52 41c0-18 56-18 56 0" fill="none" stroke="#1B4332" stroke-width="7"/>
+                    <rect x="38" y="40" width="84" height="65" rx="16" fill="#E8DCF7" stroke="#1B4332" stroke-width="5"/>
+                    <rect x="57" y="70" width="46" height="22" rx="7" fill="#F7FBF8" stroke="#355E3B" stroke-width="4"/>
+                </svg>
+                <span class="status-badge status-badge--lost">Lost</span>
+            </div>
+            <div class="item-card-content">
+                <p class="item-category">Bags</p>
+                <h3>Green backpack</h3>
+                <p>Lost near the student activity center.</p>
+                <span class="item-meta">2 days ago · Student Center</span>
+            </div>
+        </article>
+    </div>
+</section>
+<section class="home-section recent-items recent-items--found" aria-labelledby="recent-found-title">
+    <div class="section-heading section-heading--split">
+        <div>
+            <p class="section-eyebrow">Recently Found Items</p>
+            <h2 id="recent-found-title">Recently reported found items</h2>
+        </div>
+        <a class="view-all-link" href="items.htm">View all items <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="item-grid">
+        <article class="item-card">
+            <div class="item-card-image item-card-image--electronics">
+                <svg viewBox="0 0 160 120" role="img" aria-label="A smartphone">
+                    <rect x="53" y="14" width="54" height="92" rx="9" fill="#DCEFE0" stroke="#1B4332" stroke-width="5"/>
+                    <rect x="64" y="29" width="32" height="55" rx="3" fill="#2E7D32"/>
+                    <circle cx="80" cy="96" r="4" fill="#355E3B"/>
+                </svg>
+                <span class="status-badge status-badge--found">Found</span>
+            </div>
+            <div class="item-card-content">
+                <p class="item-category">Electronics</p>
+                <h3>Black smartphone</h3>
+                <p>Found on a bench outside the library.</p>
+                <span class="item-meta">Today · Library</span>
+            </div>
+        </article>
+        <article class="item-card">
+            <div class="item-card-image item-card-image--meal">
+                <svg viewBox="0 0 160 120" role="img" aria-label="A meal card">
+                    <rect x="25" y="30" width="110" height="68" rx="10" fill="#FADCE1" stroke="#1B4332" stroke-width="5"/>
+                    <rect x="40" y="48" width="38" height="10" rx="5" fill="#2E7D32"/>
+                    <path d="M42 72h48M42 82h32" stroke="#355E3B" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="112" cy="72" r="10" fill="#F4B942"/>
+                </svg>
+                <span class="status-badge status-badge--found">Found</span>
+            </div>
+            <div class="item-card-content">
+                <p class="item-category">Meal Card</p>
+                <h3>Dining meal card</h3>
+                <p>Found near the cafeteria checkout.</p>
+                <span class="item-meta">Yesterday · Dining Hall</span>
+            </div>
+        </article>
+        <article class="item-card">
+            <div class="item-card-image item-card-image--books">
+                <svg viewBox="0 0 160 120" role="img" aria-label="A notebook">
+                    <rect x="38" y="20" width="84" height="87" rx="8" fill="#FCE5CF" stroke="#1B4332" stroke-width="5"/>
+                    <path d="M56 20v87M67 43h40M67 58h35M67 73h40" stroke="#355E3B" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="48" cy="43" r="3" fill="#1B4332"/><circle cx="48" cy="58" r="3" fill="#1B4332"/><circle cx="48" cy="73" r="3" fill="#1B4332"/>
+                </svg>
+                <span class="status-badge status-badge--found">Found</span>
+            </div>
+            <div class="item-card-content">
+                <p class="item-category">Books & Notebooks</p>
+                <h3>Blue notebook</h3>
+                <p>Found in a lecture room after class.</p>
+                <span class="item-meta">2 days ago · Classroom 204</span>
+            </div>
+        </article>
+    </div>
+</section>
+<section class="home-section how-it-works" aria-labelledby="how-it-works-title">
+    <div class="section-heading section-heading--center">
+        <p class="section-eyebrow">How FindIt Works</p>
+        <h2 id="how-it-works-title">Find or return an item in four simple steps</h2>
+    </div>
+    <div class="steps-grid">
+        <article class="step-card"><span>1</span><h3>Report it</h3><p>Submit a lost or found item with helpful details.</p></article>
+        <article class="step-card"><span>2</span><h3>Search & match</h3><p>Browse reports and filter by category or location.</p></article>
+        <article class="step-card"><span>3</span><h3>Connect safely</h3><p>Contact the finder or owner through FindIt.</p></article>
+        <article class="step-card"><span>4</span><h3>Reunite</h3><p>Confirm the details and return the item to its owner.</p></article>
+    </div>
+</section>
+<section class="home-section benefits" aria-labelledby="benefits-title">
+    <div class="section-heading section-heading--center">
+        <p class="section-eyebrow">Why Choose FindIt</p>
+        <h2 id="benefits-title">A simpler way to reunite people with their belongings</h2>
+    </div>
+    <div class="benefits-grid">
+        <article class="benefit-card"><span aria-hidden="true">✓</span><h3>Easy to use</h3><p>Report, search, and connect with a simple campus-focused experience.</p></article>
+        <article class="benefit-card"><span aria-hidden="true">◎</span><h3>Community powered</h3><p>Built around students helping students recover what matters.</p></article>
+        <article class="benefit-card"><span aria-hidden="true">⌁</span><h3>Fast matching</h3><p>Clear categories and locations make relevant reports easier to find.</p></article>
+        <article class="benefit-card"><span aria-hidden="true">♢</span><h3>Secure & trusted</h3><p>Verify details before arranging a safe handover.</p></article>
+    </div>
+</section>
+</main>
+<footer class="site-footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a class="logo" href="index.htm" aria-label="FindIt home">
+                <span class="logo-mark" aria-hidden="true">F</span>
+                <span>FindIt</span>
+            </a>
+            <p>Helping our campus community reconnect with lost belongings.</p>
+        </div>
+        <div>
+            <h2>About Us</h2>
+            <a href="index.htm">Our mission</a>
+            <a href="items.htm">Browse items</a>
+        </div>
+        <div>
+            <h2>Contact</h2>
+            <a href="mailto:hello@findit.example">hello@findit.example</a>
+            <a href="report.htm">Report an item</a>
+        </div>
+        <div>
+            <h2>Help</h2>
+            <a href="items.htm">Finding an item</a>
+            <a href="report.htm">Reporting an item</a>
+        </div>
+        <div>
+            <h2>Privacy Policy</h2>
+            <a href="privacy.htm">Privacy policy</a>
+            <a href="terms.htm">Terms of use</a>
+        </div>
+    </div>
+    <p class="footer-bottom">© 2026 FindIt. All rights reserved.</p>
+</footer>
+<script>
+    const searchForm = document.querySelector('.search-form');
+    const categorySelect = searchForm.querySelector('.category-select');
+    const categoryChips = searchForm.querySelectorAll('.category-chip');
+    categoryChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+            categorySelect.value = chip.dataset.category;
+
+            categoryChips.forEach((item) => {
+                item.setAttribute('aria-pressed', String(item === chip));
+            });
+
+            searchForm.requestSubmit();
+        });
+    });
+</script>
+</body>
+
+</html>
